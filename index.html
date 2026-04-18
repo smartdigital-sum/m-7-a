@@ -13,9 +13,10 @@
     <header>
         <nav class="container">
             <div class="logo">QuickGadgets</div>
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#products">Products</a></li>
+                <li><a href="#services">Services</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -27,9 +28,15 @@
                     <span class="icon">🛒</span>
                     <span id="cart-count">0</span>
                 </button>
+                <button id="hamburger" class="hamburger" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </nav>
     </header>
+
+    <!-- Mobile Overlay -->
+    <div id="mobileOverlay" class="mobile-overlay"></div>
 
     <!-- Cart Sidebar -->
     <div id="cart-sidebar" class="cart-sidebar">
@@ -38,13 +45,12 @@
             <button id="close-cart" class="close-btn">&times;</button>
         </div>
         <div id="cart-items" class="cart-items">
-            <!-- Items added via JS -->
             <p class="empty-msg">Your cart is empty.</p>
         </div>
         <div class="cart-footer">
             <div class="cart-total">
                 <span>Total:</span>
-                <span id="total-price">$0.00</span>
+                <span id="total-price">₹0</span>
             </div>
             <button class="btn btn-full">Checkout Now</button>
         </div>
@@ -79,11 +85,82 @@
             </div>
         </section>
 
+        <!-- SERVICES SECTION -->
+        <section id="services" class="services bg-light">
+            <div class="container">
+                <h2 class="section-title">Services We Offer</h2>
+                <p class="section-sub">More than just a shop — we're your trusted tech partner</p>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🔧</div>
+                        <h3>Device Repair</h3>
+                        <p>Screen replacement, battery issues, software problems — we fix it all quickly.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📱</div>
+                        <h3>Phone Setup</h3>
+                        <p>Free data transfer, app installation, and complete device setup for every purchase.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">💳</div>
+                        <h3>EMI & Finance</h3>
+                        <p>Easy EMI options on smartphones and laptops with minimal documentation required.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🔄</div>
+                        <h3>Exchange</h3>
+                        <p>Trade-in your old device and get instant discount on your new purchase.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section id="testimonials" class="testimonials container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-sub">Real reviews from people in Assam</p>
+            <div class="testi-grid">
+                <div class="testi-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testi-text">"Got my new Samsung phone here — staff was super helpful and the price was better than anything I found online. Highly recommended!"</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">R</div>
+                        <div>
+                            <div class="testi-name">Rahul Bora</div>
+                            <div class="testi-loc">📍 Kampur, Assam</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testi-text">"Bought earbuds and a smartwatch. They even helped me set it up and connect to my phone. Excellent service — will come again!"</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">P</div>
+                        <div>
+                            <div class="testi-name">Priyanka Das</div>
+                            <div class="testi-loc">📍 Nagaon, Assam</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="stars">★★★★☆</div>
+                    <p class="testi-text">"Finally a proper gadget shop near us! No need to travel to Guwahati anymore. Genuine products and very friendly staff."</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">A</div>
+                        <div>
+                            <div class="testi-name">Ankur Saikia</div>
+                            <div class="testi-loc">📍 Hojai, Assam</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="about" class="about bg-light">
             <div class="container">
                 <h2 class="section-title">About Us</h2>
                 <div class="about-content">
-                    <p>At QuickGadgets, we believe that technology should be accessible to everyone. We source the best tier-1 electronics to bring you value and reliability without the premium price tag.</p>
+                    <p>At QuickGadgets, we believe that technology should be accessible to everyone. We source the best tier-1 electronics to bring you value and reliability without the premium price tag. Proudly serving Kampur and Nagaon district, Assam.</p>
                 </div>
             </div>
         </section>
@@ -96,7 +173,7 @@
                         <div class="info-icon">📍</div>
                         <div class="info-text">
                             <h3>Address</h3>
-                            <p>123 Tech Avenue, Kacheri Junction, Nagaon, Assam 782001</p>
+                            <p>Kachua Tiniali, Kampur, Nagaon, Assam — 782426</p>
                         </div>
                     </div>
                     <div class="info-card">
@@ -112,6 +189,19 @@
                             <h3>Email</h3>
                             <p>support@quickgadgets.com</p>
                         </div>
+                    </div>
+                    <!-- Google Maps Embed -->
+                    <div class="map-embed">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3580.8!2d92.58!3d26.08!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375b74af03cdad2f%3A0xe4c88e6c7e4d9f4a!2sKampur%2C+Assam!5e0!3m2!1sen!2sin!4v1700000000000"
+                            width="100%"
+                            height="200"
+                            style="border:0;border-radius:12px;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Store Location"
+                        ></iframe>
                     </div>
                 </div>
 
@@ -150,14 +240,26 @@
 
     <footer>
         <div class="container footer-content">
-            <p>&copy; 2025 QuickGadgets. All rights reserved.</p>
+            <p>&copy; 2025 QuickGadgets — Kampur, Nagaon, Assam. All rights reserved.</p>
             <div class="social-links">
-                <a href="#">FB</a>
-                <a href="#">IG</a>
-                <a href="#">TW</a>
+                <a href="#" title="Facebook">FB</a>
+                <a href="#" title="Instagram">IG</a>
+                <a href="#" title="Twitter">TW</a>
             </div>
         </div>
     </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919800000000?text=Hi%2C%20I%27m%20interested%20in%20your%20products%20at%20QuickGadgets!"
+       class="whatsapp-float"
+       target="_blank"
+       rel="noopener noreferrer"
+       title="Chat on WhatsApp">
+        💬
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">↑</button>
 
     <script src="script.js"></script>
 </body>
